@@ -1,0 +1,114 @@
+﻿
+> job-forage@0.0.0 build
+> vite build
+
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 20 modules transformed.
+node.exe : 
+[31mÔ£ù[39m Build 
+failed in 663ms
+At line:1 char:1
++ & "C:\Program Files\
+nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo 
+...
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: ([31mÔ£ù[   
+ 39m Build failed     
+in 663ms:String)     
+[], RemoteExcepti    
+on
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+[31merror during 
+build:
+[31msrc/data/mockJobs
+.js (174:14): 
+Unterminated 
+template[31m
+file: [36mC:/Users/RE
+NTKAR/Documents/RESUME
+/GIT PROJECTS/JOBFORAG
+E/JOB_FORAGE/src/data/
+mockJobs.js:174:14[31
+m
+[33m
+172:     description: 
+`We are looking for a 
+highly skilled 
+${role} professional 
+to join ${company}. 
+You will be 
+responsibl...
+173:     postedAt: `${
+Math.floor(Math.random
+() * 10) + 1} days 
+ago`,
+174:     logoUrl: \`ht
+tps://ui-avatars.com/a
+pi/?name=\${company.su
+bstring(0,2)}&backgrou
+nd=random&color=fff\`
+                   ^
+175:   });
+176: }
+[31m
+    at getRollupError 
+(file:///C:/Users/RENT
+KAR/Documents/RESUME/G
+IT%20PROJECTS/JOBFORAG
+E/JOB_FORAGE/node_modu
+les/rollup/dist/es/sha
+red/parseAst.js:402:41
+)
+    at 
+ParseError.initialise 
+(file:///C:/Users/RENT
+KAR/Documents/RESUME/G
+IT%20PROJECTS/JOBFORAG
+E/JOB_FORAGE/node_modu
+les/rollup/dist/es/sha
+red/node-entry.js:1446
+5:28)
+    at convertNode (fi
+le:///C:/Users/RENTKAR
+/Documents/RESUME/GIT%
+20PROJECTS/JOBFORAGE/J
+OB_FORAGE/node_modules
+/rollup/dist/es/shared
+/node-entry.js:16437:1
+0)
+    at convertProgram 
+(file:///C:/Users/RENT
+KAR/Documents/RESUME/G
+IT%20PROJECTS/JOBFORAG
+E/JOB_FORAGE/node_modu
+les/rollup/dist/es/sha
+red/node-entry.js:1567
+7:12)
+    at 
+Module.setSource (file
+:///C:/Users/RENTKAR/D
+ocuments/RESUME/GIT%20
+PROJECTS/JOBFORAGE/JOB
+_FORAGE/node_modules/r
+ollup/dist/es/shared/n
+ode-entry.js:17392:24)
+    at async ModuleLoa
+der.addModuleSource (f
+ile:///C:/Users/RENTKA
+R/Documents/RESUME/GIT
+%20PROJECTS/JOBFORAGE/
+JOB_FORAGE/node_module
+s/rollup/dist/es/share
+d/node-entry.js:21497:
+13)[39m

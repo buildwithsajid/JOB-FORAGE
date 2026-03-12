@@ -1,0 +1,61 @@
+==========================================================
+                JOBFORAGE - PROJECT EXPLANATION
+==========================================================
+
+This document explains the architecture, structure, and concepts used within the JobForage React Application.
+
+--- FILE STRUCTURE & EXPLANATION ---
+
+1. src/main.jsx
+   - Use: The entry point of the React application. 
+   - Function: Mounts the `<App />` component to the DOM root (`#root`) and wraps the entire application in the `<JobProvider>` to supply global state. 
+   - Concepts Used: React Bootstrapping, Context Provisioning.
+
+2. src/App.jsx
+   - Use: The main routing layout and wrapper.
+   - Function: Defines the application routes (`/`, `/saved`, `/job/:id`) using `react-router-dom`. Contains the `<Layout>` component which manages the navigation bar, responsive padding, and Theme toggling (Dark/Light mode). 
+   - Concepts Used: Client-side Routing (React Router), the `useEffect` Hook for applying CSS theme classes natively.
+
+3. src/context/JobContext.jsx
+   - Use: The central brain/state management of the application.
+   - Function: Uses the Context API alongside the `useReducer` hook. It holds all available jobs, the current search term, the saved jobs list, and the active filters (salary, roles, locations, etc). 
+   - Concepts Used: Context API preventing "Prop Drilling" (passing props down recursively). `useReducer` for complex state actions (e.g. TOGGLE_ROLE, RESET_FILTERS). `useState` for simple states.
+
+4. src/data/mockJobs.js
+   - Use: The simulated backend database.
+   - Function: Provides the array of 50+ job listing objects. This gives the app robust data (salary, skills, descriptions, logos) to filter without needing an actual backend API.
+   - Concepts Used: JavaScript Arrays, Math.random() for procedural data generation.
+
+5. src/hooks/useDebounce.js
+   - Use: A custom React hook designed for search performance.
+   - Function: Delays the updating of a value (search term) until a specified time (300ms) has passed since the last typing event.
+   - Concepts Used: `useEffect` combined with `setTimeout` and `clearTimeout`.
+   - Impact: Prevents the app from performing expensive filtering algorithms on every single keystroke.
+
+6. src/hooks/useLocalStorage.js
+   - Use: A custom React hook for data persistence.
+   - Function: Wrapper around `useState` that automatically detects and syncs its value to the browser's `localStorage`.
+   - Impact: Saved Jobs and Theme Preferences persist even if the user refreshes or closes the tab.
+
+7. src/pages/Home.jsx
+   - Use: The main landing view.
+   - Function: Retrieves the filtering state, the debounced search term, and calculates the `filteredJobs` list. It then renders the `SearchBar`, `Filters` sidebar, and maps over the array to render `JobCard`s.
+   - Concepts Used: `useMemo` hook. This concept caches (memoizes) the filtered list of jobs so it does not recalculate unnecessarily on re-renders, greatly improving performance.
+
+8. src/pages/JobDetails.jsx
+   - Use: The deep-dive view for specific jobs.
+   - Function: Uses `useParams` from React Router to find the ID of the job in the URL. Retrieves that job from Context to display paragraphs of description, requirements, and an "Apply" button.
+   - Concepts Used: Dynamic Routing segments (`/job/:id`).
+
+9. src/pages/SavedJobs.jsx
+   - Use: Dedicated view for bookmarked roles.
+   - Function: Checks the Context for the user's `savedJobs` array and renders only the intersected `JobCard`s. Uses empty state illustrations when none exist.
+
+10. src/components/JobCard.jsx / Filters.jsx / SearchBar.jsx / ApplyForm.jsx
+   - Use: Modular, uncoupled User Interface blocks.
+   - Function: Each component serves a visual purpose globally. `ApplyForm` specifically uses `react-hook-form` to manage validation errors without tedious manual state syncing, simulating a fake network submission.
+
+11. src/index.css & tailwind.config.js
+   - Use: Application styling.
+   - Function: Declares `tailwind directives` and custom `@layer components` to create the "Glassmorphism" effect natively (`backdrop-blur`, inner shadows, translucent whites).
+   - Concepts Used: Utility-First CSS, CSS Variables.
